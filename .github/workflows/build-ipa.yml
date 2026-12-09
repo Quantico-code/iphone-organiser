@@ -41,7 +41,25 @@ jobs:
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGN_ENTITLEMENTS="" \
-            DEVELOPMENT_TEAM=""
+            DEVELOPMENT_TEAM="" \
+            -quiet 2>&1 | tee /tmp/xcodebuild.log
+
+      - name: Report build errors
+        if: failure()
+        run: |
+          echo "== error lines =="
+          grep -hE "error:|fatal error:" /tmp/xcodebuild.log | head -40 || true
+          echo "== end of log =="
+          tail -n 25 /tmp/xcodebuild.log || true
+          {
+            echo "### Swift errors"
+            echo '```'
+            grep -hE "error:|fatal error:" /tmp/xcodebuild.log | head -40 || echo "no error: lines found"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          grep -hE "error:" /tmp/xcodebuild.log | head -10 | while IFS= read -r line; do
+            echo "::error title=BuildError::$line"
+          done
 
       - name: Package the unsigned .ipa
         working-directory: iPhoneOrganiser
