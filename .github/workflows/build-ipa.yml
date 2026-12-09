@@ -15,7 +15,7 @@ permissions:
 jobs:
   ipa:
     name: Archive and package
-    runs-on: macos-14
+    runs-on: macos-15
     timeout-minutes: 45
     steps:
       - name: Checkout
@@ -23,6 +23,7 @@ jobs:
 
       - name: Show the toolchain
         run: |
+          uname -m
           xcodebuild -version
           xcrun --sdk iphoneos --show-sdk-version
 
