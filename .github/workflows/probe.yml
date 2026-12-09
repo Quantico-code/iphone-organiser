@@ -1,0 +1,23 @@
+name: Runner probe
+
+# Temporary: checks which macOS runner labels this account can use.
+
+on:
+  push:
+    branches: [ main ]
+    paths: [ '.github/workflows/probe.yml' ]
+  workflow_dispatch:
+
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-14, macos-13, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    continue-on-error: true
+    steps:
+      - run: |
+          uname -m
+          sw_vers
+          xcodebuild -version
