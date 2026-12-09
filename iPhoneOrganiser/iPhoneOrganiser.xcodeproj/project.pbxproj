@@ -1,0 +1,718 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A1B2C3D4E5F6000000000008 /* iPhoneOrganiserApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000007 /* iPhoneOrganiserApp.swift */; };
+		A1B2C3D4E5F600000000000A /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000009 /* RootView.swift */; };
+		A1B2C3D4E5F600000000000C /* AppRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000000B /* AppRouter.swift */; };
+		A1B2C3D4E5F600000000000F /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000000E /* AppConfig.swift */; };
+		A1B2C3D4E5F6000000000012 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000011 /* Theme.swift */; };
+		A1B2C3D4E5F6000000000014 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000013 /* Components.swift */; };
+		A1B2C3D4E5F6000000000016 /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000015 /* Haptics.swift */; };
+		A1B2C3D4E5F6000000000018 /* TabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000017 /* TabBar.swift */; };
+		A1B2C3D4E5F600000000001B /* Enums.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000001A /* Enums.swift */; };
+		A1B2C3D4E5F600000000001D /* TaskItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000001C /* TaskItem.swift */; };
+		A1B2C3D4E5F600000000001F /* ProjectItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000001E /* ProjectItem.swift */; };
+		A1B2C3D4E5F6000000000021 /* InboxItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000020 /* InboxItem.swift */; };
+		A1B2C3D4E5F6000000000023 /* ConnectorAccount.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000022 /* ConnectorAccount.swift */; };
+		A1B2C3D4E5F6000000000026 /* DateText.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000025 /* DateText.swift */; };
+		A1B2C3D4E5F6000000000028 /* FocusModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000027 /* FocusModels.swift */; };
+		A1B2C3D4E5F600000000002A /* FocusEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000029 /* FocusEngine.swift */; };
+		A1B2C3D4E5F600000000002C /* FocusPlanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000002B /* FocusPlanner.swift */; };
+		A1B2C3D4E5F600000000002E /* InboxService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000002D /* InboxService.swift */; };
+		A1B2C3D4E5F6000000000030 /* SeedData.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000002F /* SeedData.swift */; };
+		A1B2C3D4E5F6000000000032 /* QuickAddParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000031 /* QuickAddParser.swift */; };
+		A1B2C3D4E5F6000000000034 /* FreebuffBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000033 /* FreebuffBridge.swift */; };
+		A1B2C3D4E5F6000000000036 /* AssistantService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000035 /* AssistantService.swift */; };
+		A1B2C3D4E5F6000000000038 /* DataBriefing.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000037 /* DataBriefing.swift */; };
+		A1B2C3D4E5F600000000003A /* HTTPClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000039 /* HTTPClient.swift */; };
+		A1B2C3D4E5F600000000003C /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000003B /* KeychainStore.swift */; };
+		A1B2C3D4E5F600000000003F /* ConnectorProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000003E /* ConnectorProvider.swift */; };
+		A1B2C3D4E5F6000000000041 /* ConnectorManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000040 /* ConnectorManager.swift */; };
+		A1B2C3D4E5F6000000000043 /* SampleFeed.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000042 /* SampleFeed.swift */; };
+		A1B2C3D4E5F6000000000045 /* MicrosoftAuth.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000044 /* MicrosoftAuth.swift */; };
+		A1B2C3D4E5F6000000000047 /* MicrosoftGraphConnector.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000046 /* MicrosoftGraphConnector.swift */; };
+		A1B2C3D4E5F6000000000049 /* GitHubConnector.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000048 /* GitHubConnector.swift */; };
+		A1B2C3D4E5F600000000004B /* EventKitConnector.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000004A /* EventKitConnector.swift */; };
+		A1B2C3D4E5F600000000004D /* NotionConnector.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000004C /* NotionConnector.swift */; };
+		A1B2C3D4E5F600000000004F /* RSSConnector.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000004E /* RSSConnector.swift */; };
+		A1B2C3D4E5F6000000000051 /* SchoolFeedConnector.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000050 /* SchoolFeedConnector.swift */; };
+		A1B2C3D4E5F6000000000055 /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000054 /* TodayView.swift */; };
+		A1B2C3D4E5F6000000000057 /* FocusCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000056 /* FocusCard.swift */; };
+		A1B2C3D4E5F600000000005A /* InboxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000059 /* InboxView.swift */; };
+		A1B2C3D4E5F600000000005C /* InboxDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000005B /* InboxDetailView.swift */; };
+		A1B2C3D4E5F600000000005F /* TasksView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000005E /* TasksView.swift */; };
+		A1B2C3D4E5F6000000000061 /* TaskRows.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000060 /* TaskRows.swift */; };
+		A1B2C3D4E5F6000000000063 /* TaskEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000062 /* TaskEditorView.swift */; };
+		A1B2C3D4E5F6000000000065 /* QuickAddView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000064 /* QuickAddView.swift */; };
+		A1B2C3D4E5F6000000000068 /* FocusView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000067 /* FocusView.swift */; };
+		A1B2C3D4E5F600000000006B /* AskSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000006A /* AskSheet.swift */; };
+		A1B2C3D4E5F600000000006E /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000006D /* SettingsView.swift */; };
+		A1B2C3D4E5F6000000000071 /* ConnectorsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000070 /* ConnectorsView.swift */; };
+		A1B2C3D4E5F6000000000074 /* FocusEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000073 /* FocusEngineTests.swift */; };
+		A1B2C3D4E5F6000000000076 /* QuickAddParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000075 /* QuickAddParserTests.swift */; };
+		A1B2C3D4E5F6000000000078 /* InboxServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000077 /* InboxServiceTests.swift */; };
+		A1B2C3D4E5F600000000007A /* BridgeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000079 /* BridgeTests.swift */; };
+		A1B2C3D4E5F6000000000005 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000004 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A1B2C3D4E5F6000000000088 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A1B2C3D4E5F600000000007B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A1B2C3D4E5F600000000007C;
+			remoteInfo = iPhoneOrganiser;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		A1B2C3D4E5F6000000000080 /* iPhoneOrganiser.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = iPhoneOrganiser.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1B2C3D4E5F6000000000081 /* iPhoneOrganiserTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = iPhoneOrganiserTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1B2C3D4E5F6000000000002 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000004 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000070 /* ConnectorsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectorsView.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F600000000006D /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F600000000006A /* AskSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AskSheet.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000067 /* FocusView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusView.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F600000000005E /* TasksView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TasksView.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000060 /* TaskRows.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskRows.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000062 /* TaskEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskEditorView.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000064 /* QuickAddView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickAddView.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000059 /* InboxView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InboxView.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F600000000005B /* InboxDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InboxDetailView.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000054 /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000056 /* FocusCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusCard.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F600000000003E /* ConnectorProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectorProvider.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000040 /* ConnectorManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectorManager.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000042 /* SampleFeed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleFeed.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000044 /* MicrosoftAuth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MicrosoftAuth.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000046 /* MicrosoftGraphConnector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MicrosoftGraphConnector.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000048 /* GitHubConnector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitHubConnector.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F600000000004A /* EventKitConnector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventKitConnector.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F600000000004C /* NotionConnector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotionConnector.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F600000000004E /* RSSConnector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RSSConnector.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000050 /* SchoolFeedConnector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchoolFeedConnector.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000025 /* DateText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateText.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000027 /* FocusModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusModels.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000029 /* FocusEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusEngine.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F600000000002B /* FocusPlanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusPlanner.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F600000000002D /* InboxService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InboxService.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F600000000002F /* SeedData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeedData.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000031 /* QuickAddParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickAddParser.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000033 /* FreebuffBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FreebuffBridge.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000035 /* AssistantService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssistantService.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000037 /* DataBriefing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataBriefing.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000039 /* HTTPClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTPClient.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F600000000003B /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F600000000001A /* Enums.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Enums.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F600000000001C /* TaskItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskItem.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F600000000001E /* ProjectItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectItem.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000020 /* InboxItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InboxItem.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000022 /* ConnectorAccount.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectorAccount.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000011 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000013 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000015 /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000017 /* TabBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabBar.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F600000000000E /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000007 /* iPhoneOrganiserApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iPhoneOrganiserApp.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000009 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F600000000000B /* AppRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRouter.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000073 /* FocusEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusEngineTests.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000075 /* QuickAddParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickAddParserTests.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000077 /* InboxServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InboxServiceTests.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000079 /* BridgeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BridgeTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A1B2C3D4E5F6000000000082 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1B2C3D4E5F6000000000083 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A1B2C3D4E5F600000000007E = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F6000000000001 /* iPhoneOrganiser */,
+				A1B2C3D4E5F6000000000072 /* iPhoneOrganiserTests */,
+				A1B2C3D4E5F600000000007F /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A1B2C3D4E5F600000000007F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F6000000000080 /* iPhoneOrganiser.app */,
+				A1B2C3D4E5F6000000000081 /* iPhoneOrganiserTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+
+		A1B2C3D4E5F6000000000001 /* iPhoneOrganiser */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F6000000000003 /* Resources */,
+				A1B2C3D4E5F6000000000006 /* App */,
+				A1B2C3D4E5F600000000000D /* Config */,
+				A1B2C3D4E5F6000000000010 /* Design */,
+				A1B2C3D4E5F6000000000019 /* Models */,
+				A1B2C3D4E5F6000000000024 /* Services */,
+				A1B2C3D4E5F600000000003D /* Connectors */,
+				A1B2C3D4E5F6000000000052 /* Features */,
+				A1B2C3D4E5F6000000000002 /* Info.plist */,
+			);
+			path = "iPhoneOrganiser";
+			sourceTree = "<group>";
+		};
+
+		A1B2C3D4E5F6000000000003 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F6000000000004 /* Assets.xcassets */,
+			);
+			path = "Resources";
+			sourceTree = "<group>";
+		};
+
+		A1B2C3D4E5F6000000000006 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F6000000000007 /* iPhoneOrganiserApp.swift */,
+				A1B2C3D4E5F6000000000009 /* RootView.swift */,
+				A1B2C3D4E5F600000000000B /* AppRouter.swift */,
+			);
+			path = "App";
+			sourceTree = "<group>";
+		};
+
+		A1B2C3D4E5F600000000000D /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F600000000000E /* AppConfig.swift */,
+			);
+			path = "Config";
+			sourceTree = "<group>";
+		};
+
+		A1B2C3D4E5F6000000000010 /* Design */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F6000000000011 /* Theme.swift */,
+				A1B2C3D4E5F6000000000013 /* Components.swift */,
+				A1B2C3D4E5F6000000000015 /* Haptics.swift */,
+				A1B2C3D4E5F6000000000017 /* TabBar.swift */,
+			);
+			path = "Design";
+			sourceTree = "<group>";
+		};
+
+		A1B2C3D4E5F6000000000019 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F600000000001A /* Enums.swift */,
+				A1B2C3D4E5F600000000001C /* TaskItem.swift */,
+				A1B2C3D4E5F600000000001E /* ProjectItem.swift */,
+				A1B2C3D4E5F6000000000020 /* InboxItem.swift */,
+				A1B2C3D4E5F6000000000022 /* ConnectorAccount.swift */,
+			);
+			path = "Models";
+			sourceTree = "<group>";
+		};
+
+		A1B2C3D4E5F6000000000024 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F6000000000025 /* DateText.swift */,
+				A1B2C3D4E5F6000000000027 /* FocusModels.swift */,
+				A1B2C3D4E5F6000000000029 /* FocusEngine.swift */,
+				A1B2C3D4E5F600000000002B /* FocusPlanner.swift */,
+				A1B2C3D4E5F600000000002D /* InboxService.swift */,
+				A1B2C3D4E5F600000000002F /* SeedData.swift */,
+				A1B2C3D4E5F6000000000031 /* QuickAddParser.swift */,
+				A1B2C3D4E5F6000000000033 /* FreebuffBridge.swift */,
+				A1B2C3D4E5F6000000000035 /* AssistantService.swift */,
+				A1B2C3D4E5F6000000000037 /* DataBriefing.swift */,
+				A1B2C3D4E5F6000000000039 /* HTTPClient.swift */,
+				A1B2C3D4E5F600000000003B /* KeychainStore.swift */,
+			);
+			path = "Services";
+			sourceTree = "<group>";
+		};
+
+		A1B2C3D4E5F600000000003D /* Connectors */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F600000000003E /* ConnectorProvider.swift */,
+				A1B2C3D4E5F6000000000040 /* ConnectorManager.swift */,
+				A1B2C3D4E5F6000000000042 /* SampleFeed.swift */,
+				A1B2C3D4E5F6000000000044 /* MicrosoftAuth.swift */,
+				A1B2C3D4E5F6000000000046 /* MicrosoftGraphConnector.swift */,
+				A1B2C3D4E5F6000000000048 /* GitHubConnector.swift */,
+				A1B2C3D4E5F600000000004A /* EventKitConnector.swift */,
+				A1B2C3D4E5F600000000004C /* NotionConnector.swift */,
+				A1B2C3D4E5F600000000004E /* RSSConnector.swift */,
+				A1B2C3D4E5F6000000000050 /* SchoolFeedConnector.swift */,
+			);
+			path = "Connectors";
+			sourceTree = "<group>";
+		};
+
+		A1B2C3D4E5F6000000000052 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F6000000000053 /* Today */,
+				A1B2C3D4E5F6000000000058 /* Inbox */,
+				A1B2C3D4E5F600000000005D /* Tasks */,
+				A1B2C3D4E5F6000000000066 /* Focus */,
+				A1B2C3D4E5F6000000000069 /* Ask */,
+				A1B2C3D4E5F600000000006C /* Settings */,
+				A1B2C3D4E5F600000000006F /* Connectors */,
+			);
+			path = "Features";
+			sourceTree = "<group>";
+		};
+
+		A1B2C3D4E5F6000000000053 /* Today */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F6000000000054 /* TodayView.swift */,
+				A1B2C3D4E5F6000000000056 /* FocusCard.swift */,
+			);
+			path = "Today";
+			sourceTree = "<group>";
+		};
+
+		A1B2C3D4E5F6000000000058 /* Inbox */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F6000000000059 /* InboxView.swift */,
+				A1B2C3D4E5F600000000005B /* InboxDetailView.swift */,
+			);
+			path = "Inbox";
+			sourceTree = "<group>";
+		};
+
+		A1B2C3D4E5F600000000005D /* Tasks */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F600000000005E /* TasksView.swift */,
+				A1B2C3D4E5F6000000000060 /* TaskRows.swift */,
+				A1B2C3D4E5F6000000000062 /* TaskEditorView.swift */,
+				A1B2C3D4E5F6000000000064 /* QuickAddView.swift */,
+			);
+			path = "Tasks";
+			sourceTree = "<group>";
+		};
+
+		A1B2C3D4E5F6000000000066 /* Focus */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F6000000000067 /* FocusView.swift */,
+			);
+			path = "Focus";
+			sourceTree = "<group>";
+		};
+
+		A1B2C3D4E5F6000000000069 /* Ask */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F600000000006A /* AskSheet.swift */,
+			);
+			path = "Ask";
+			sourceTree = "<group>";
+		};
+
+		A1B2C3D4E5F600000000006C /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F600000000006D /* SettingsView.swift */,
+			);
+			path = "Settings";
+			sourceTree = "<group>";
+		};
+
+		A1B2C3D4E5F600000000006F /* Connectors */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F6000000000070 /* ConnectorsView.swift */,
+			);
+			path = "Connectors";
+			sourceTree = "<group>";
+		};
+
+		A1B2C3D4E5F6000000000072 /* iPhoneOrganiserTests */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F6000000000073 /* FocusEngineTests.swift */,
+				A1B2C3D4E5F6000000000075 /* QuickAddParserTests.swift */,
+				A1B2C3D4E5F6000000000077 /* InboxServiceTests.swift */,
+				A1B2C3D4E5F6000000000079 /* BridgeTests.swift */,
+			);
+			path = "iPhoneOrganiserTests";
+			sourceTree = "<group>";
+		};
+
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A1B2C3D4E5F600000000007C /* iPhoneOrganiser */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1B2C3D4E5F600000000008B;
+			buildPhases = (
+				A1B2C3D4E5F6000000000084 /* Sources */,
+				A1B2C3D4E5F6000000000082 /* Frameworks */,
+				A1B2C3D4E5F6000000000086 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = iPhoneOrganiser;
+			productName = iPhoneOrganiser;
+			productReference = A1B2C3D4E5F6000000000080 /* iPhoneOrganiser.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A1B2C3D4E5F600000000007D /* iPhoneOrganiserTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1B2C3D4E5F600000000008C;
+			buildPhases = (
+				A1B2C3D4E5F6000000000085 /* Sources */,
+				A1B2C3D4E5F6000000000083 /* Frameworks */,
+				A1B2C3D4E5F6000000000087 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A1B2C3D4E5F6000000000089 /* PBXTargetDependency */,
+			);
+			name = iPhoneOrganiserTests;
+			productName = iPhoneOrganiserTests;
+			productReference = A1B2C3D4E5F6000000000081 /* iPhoneOrganiserTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A1B2C3D4E5F600000000007B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					A1B2C3D4E5F600000000007C = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					A1B2C3D4E5F600000000007D = {
+						CreatedOnToolsVersion = 15.0;
+						TestTargetID = A1B2C3D4E5F600000000007C;
+					};
+				};
+			};
+			buildConfigurationList = A1B2C3D4E5F600000000008A;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A1B2C3D4E5F600000000007E;
+			productRefGroup = A1B2C3D4E5F600000000007F /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A1B2C3D4E5F600000000007C /* iPhoneOrganiser */,
+				A1B2C3D4E5F600000000007D /* iPhoneOrganiserTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A1B2C3D4E5F6000000000086 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1B2C3D4E5F6000000000005 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1B2C3D4E5F6000000000087 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A1B2C3D4E5F6000000000084 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1B2C3D4E5F6000000000008 /* iPhoneOrganiserApp.swift in Sources */,
+				A1B2C3D4E5F600000000000A /* RootView.swift in Sources */,
+				A1B2C3D4E5F600000000000C /* AppRouter.swift in Sources */,
+				A1B2C3D4E5F600000000000F /* AppConfig.swift in Sources */,
+				A1B2C3D4E5F6000000000012 /* Theme.swift in Sources */,
+				A1B2C3D4E5F6000000000014 /* Components.swift in Sources */,
+				A1B2C3D4E5F6000000000016 /* Haptics.swift in Sources */,
+				A1B2C3D4E5F6000000000018 /* TabBar.swift in Sources */,
+				A1B2C3D4E5F600000000001B /* Enums.swift in Sources */,
+				A1B2C3D4E5F600000000001D /* TaskItem.swift in Sources */,
+				A1B2C3D4E5F600000000001F /* ProjectItem.swift in Sources */,
+				A1B2C3D4E5F6000000000021 /* InboxItem.swift in Sources */,
+				A1B2C3D4E5F6000000000023 /* ConnectorAccount.swift in Sources */,
+				A1B2C3D4E5F6000000000026 /* DateText.swift in Sources */,
+				A1B2C3D4E5F6000000000028 /* FocusModels.swift in Sources */,
+				A1B2C3D4E5F600000000002A /* FocusEngine.swift in Sources */,
+				A1B2C3D4E5F600000000002C /* FocusPlanner.swift in Sources */,
+				A1B2C3D4E5F600000000002E /* InboxService.swift in Sources */,
+				A1B2C3D4E5F6000000000030 /* SeedData.swift in Sources */,
+				A1B2C3D4E5F6000000000032 /* QuickAddParser.swift in Sources */,
+				A1B2C3D4E5F6000000000034 /* FreebuffBridge.swift in Sources */,
+				A1B2C3D4E5F6000000000036 /* AssistantService.swift in Sources */,
+				A1B2C3D4E5F6000000000038 /* DataBriefing.swift in Sources */,
+				A1B2C3D4E5F600000000003A /* HTTPClient.swift in Sources */,
+				A1B2C3D4E5F600000000003C /* KeychainStore.swift in Sources */,
+				A1B2C3D4E5F600000000003F /* ConnectorProvider.swift in Sources */,
+				A1B2C3D4E5F6000000000041 /* ConnectorManager.swift in Sources */,
+				A1B2C3D4E5F6000000000043 /* SampleFeed.swift in Sources */,
+				A1B2C3D4E5F6000000000045 /* MicrosoftAuth.swift in Sources */,
+				A1B2C3D4E5F6000000000047 /* MicrosoftGraphConnector.swift in Sources */,
+				A1B2C3D4E5F6000000000049 /* GitHubConnector.swift in Sources */,
+				A1B2C3D4E5F600000000004B /* EventKitConnector.swift in Sources */,
+				A1B2C3D4E5F600000000004D /* NotionConnector.swift in Sources */,
+				A1B2C3D4E5F600000000004F /* RSSConnector.swift in Sources */,
+				A1B2C3D4E5F6000000000051 /* SchoolFeedConnector.swift in Sources */,
+				A1B2C3D4E5F6000000000055 /* TodayView.swift in Sources */,
+				A1B2C3D4E5F6000000000057 /* FocusCard.swift in Sources */,
+				A1B2C3D4E5F600000000005A /* InboxView.swift in Sources */,
+				A1B2C3D4E5F600000000005C /* InboxDetailView.swift in Sources */,
+				A1B2C3D4E5F600000000005F /* TasksView.swift in Sources */,
+				A1B2C3D4E5F6000000000061 /* TaskRows.swift in Sources */,
+				A1B2C3D4E5F6000000000063 /* TaskEditorView.swift in Sources */,
+				A1B2C3D4E5F6000000000065 /* QuickAddView.swift in Sources */,
+				A1B2C3D4E5F6000000000068 /* FocusView.swift in Sources */,
+				A1B2C3D4E5F600000000006B /* AskSheet.swift in Sources */,
+				A1B2C3D4E5F600000000006E /* SettingsView.swift in Sources */,
+				A1B2C3D4E5F6000000000071 /* ConnectorsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1B2C3D4E5F6000000000085 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1B2C3D4E5F6000000000074 /* FocusEngineTests.swift in Sources */,
+				A1B2C3D4E5F6000000000076 /* QuickAddParserTests.swift in Sources */,
+				A1B2C3D4E5F6000000000078 /* InboxServiceTests.swift in Sources */,
+				A1B2C3D4E5F600000000007A /* BridgeTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A1B2C3D4E5F6000000000089 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A1B2C3D4E5F600000000007C /* iPhoneOrganiser */;
+			targetProxy = A1B2C3D4E5F6000000000088 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		A1B2C3D4E5F600000000008D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A1B2C3D4E5F600000000008E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A1B2C3D4E5F600000000008F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = iPhoneOrganiser/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lucasowen.iphoneorganiser;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A1B2C3D4E5F6000000000090 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = iPhoneOrganiser/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lucasowen.iphoneorganiser;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A1B2C3D4E5F6000000000091 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lucasowen.iphoneorganiserTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/iPhoneOrganiser.app/iPhoneOrganiser";
+			};
+			name = Debug;
+		};
+		A1B2C3D4E5F6000000000092 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lucasowen.iphoneorganiserTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/iPhoneOrganiser.app/iPhoneOrganiser";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A1B2C3D4E5F600000000008A = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1B2C3D4E5F600000000008D /* Debug */,
+				A1B2C3D4E5F600000000008E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1B2C3D4E5F600000000008B = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1B2C3D4E5F600000000008F /* Debug */,
+				A1B2C3D4E5F6000000000090 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1B2C3D4E5F600000000008C = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1B2C3D4E5F6000000000091 /* Debug */,
+				A1B2C3D4E5F6000000000092 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A1B2C3D4E5F600000000007B /* Project object */;
+}

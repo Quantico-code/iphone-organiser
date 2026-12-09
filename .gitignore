@@ -1,0 +1,24 @@
+# Xcode
+build/
+DerivedData/
+*.xcarchive
+*.xcuserstate
+*.xcworkspace/xcuserdata/
+xcuserdata/
+*.ipa
+*.dSYM
+*.dSYM.zip
+
+# macOS
+.DS_Store
+._*
+
+# Swift Package Manager
+.swiftpm/
+Packages/
+Package.resolved
+
+# Python (the local Freebuff bridge)
+__pycache__/
+*.pyc
+bridge/queue.json
