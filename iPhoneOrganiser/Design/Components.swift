@@ -338,7 +338,9 @@ struct TagFlow: Layout {
                 rows[rows.count - 1] = rowWidth
             }
         }
-        let height = rows.reduce(0) { $0 + rowSpacing } - (rows.isEmpty ? 0 : rowSpacing)
+        let tallest = subviews.map { $0.sizeThatFits(.unspecified).height }.max() ?? 0
+        let height = CGFloat(rows.count) * tallest
+            + CGFloat(max(rows.count - 1, 0)) * rowSpacing
         let maxRow = rows.max() ?? 0
         return CGSize(width: min(maxRow, maxWidth), height: max(height, 0))
     }

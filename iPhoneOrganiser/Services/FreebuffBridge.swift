@@ -37,8 +37,9 @@ struct BridgeItem: Decodable, Identifiable {
         kind = InboxKind(rawValue: rawKind) ?? .signal
         let rawDue = try container.decodeIfPresent(String.self, forKey: .due)
         due = rawDue.flatMap { BridgeItem.parseDate($0) }
-        url = (try container.decodeIfPresent(String.self, forKey: .url))
-            ?? (try container.decodeIfPresent(String.self, forKey: .link))
+        let rawURL = try container.decodeIfPresent(String.self, forKey: .url)
+        let rawLink = try container.decodeIfPresent(String.self, forKey: .link)
+        url = rawURL ?? rawLink
     }
 
     static func parseDate(_ text: String) -> Date? {

@@ -195,7 +195,7 @@ enum InboxService {
         if let tomorrow = cal.date(byAdding: .day, value: 1, to: cal.date(bySettingHour: 8, minute: 0, second: 0, of: now) ?? now) {
             options.append(("Tomorrow morning", tomorrow))
         }
-        if let weekend = cal.nextDate(after: now, matching: DateComponents(weekday: 7, hour: 9, minute: 0), matchingPolicy: .nextTime) {
+        if let weekend = cal.nextDate(after: now, matching: DateComponents(hour: 9, minute: 0, weekday: 7), matchingPolicy: .nextTime) {
             options.append(("This weekend", weekend))
         }
         if let week = cal.date(byAdding: .day, value: 7, to: now) {
