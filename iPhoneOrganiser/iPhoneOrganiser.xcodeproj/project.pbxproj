@@ -179,7 +179,7 @@
 				A1B2C3D4E5F6000000000052 /* Features */,
 				A1B2C3D4E5F6000000000002 /* Info.plist */,
 			);
-			path = "iPhoneOrganiser";
+			name = "iPhoneOrganiser";
 			sourceTree = "<group>";
 		};
 
@@ -366,7 +366,7 @@
 				A1B2C3D4E5F6000000000077 /* InboxServiceTests.swift */,
 				A1B2C3D4E5F6000000000079 /* BridgeTests.swift */,
 			);
-			path = "iPhoneOrganiserTests";
+			path = "../iPhoneOrganiserTests";
 			sourceTree = "<group>";
 		};
 
@@ -613,7 +613,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = iPhoneOrganiser/Info.plist;
+				INFOPLIST_FILE = Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -635,7 +635,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = iPhoneOrganiser/Info.plist;
+				INFOPLIST_FILE = Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
