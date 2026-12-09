@@ -406,3 +406,5 @@ Tasks, projects and inbox items stay in SwiftData on the iPhone. OAuth tokens an
 integration tokens stay in the Keychain. The app sends data only to the
 connectors you connect, to your Freebuff bridge, and to your model host, all of
 which you configure yourself. There is no analytics and no account of ours.
+
+<!-- build trigger 1796851281 -->
