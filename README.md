@@ -28,6 +28,11 @@ uploads `iphone-organiser-ipa` as a workflow artifact containing
 The `.ipa` is **unsigned**. Sideloadly signs it with your own Apple ID when you
 install it. Nothing in the repo sets a team, an entitlement or a certificate.
 
+The last good cloud build is run 48410796084 (`macos-15`, Xcode 16.4):
+https://github.com/Quantico-code/iphone-organiser/actions/runs/48410796084
+Download `iphone-organiser-ipa` from the Artifacts box at the bottom of that
+page and unzip it to get `iPhoneOrganiser.ipa`.
+
 The Microsoft and GitHub client IDs in `iPhoneOrganiser/Config/AppConfig.swift`
 are placeholders. The app runs on sample data until you add real ones.
 
