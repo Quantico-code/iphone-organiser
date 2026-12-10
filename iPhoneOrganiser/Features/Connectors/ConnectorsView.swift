@@ -2,6 +2,9 @@
 //  ConnectorsView.swift
 //  iPhone Organiser
 //
+//  Connect the real services: Outlook, Teams and Calendar through Microsoft
+//  Graph; GitHub; Apple Reminders and Calendar; Notion; RSS; a school feed.
+//
 
 import SwiftUI
 import SwiftData
@@ -16,7 +19,7 @@ struct ConnectorsView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 14) {
                 intro
 
                 ForEach(ConnectorID.allCases) { id in
@@ -28,7 +31,7 @@ struct ConnectorsView: View {
                     .buttonStyle(PressableStyle(scale: 0.99))
                 }
 
-                Text("Each connector can be disconnected at any time. Disconnecting stops all reads and brings back the sample rows.")
+                Text("Each service can be disconnected at any time. Disconnecting stops all reads and removes the items it brought in.")
                     .font(Typeface.caption)
                     .foregroundStyle(Palette.textTertiary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -40,16 +43,19 @@ struct ConnectorsView: View {
         }
         .scrollIndicators(.hidden)
         .background(Palette.background)
-        .navigationTitle("Connectors")
+        .refreshable {
+            await connectors.syncAll(in: context)
+        }
+        .navigationTitle("Connections")
         .navigationBarTitleDisplayMode(.inline)
     }
 
     private var intro: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("Six sources, one inbox.")
+            Text("Connect what you use")
                 .font(Typeface.titleSmall)
                 .foregroundStyle(Palette.textPrimary)
-            Text("Everything starts on sample data, so the app is useful before you connect anything.")
+            Text("Every row below is a real connection. The app shows nothing until you connect a service, then it shows your own mail, issues, reminders and deadlines.")
                 .font(Typeface.callout)
                 .foregroundStyle(Palette.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -63,15 +69,7 @@ struct ConnectorsView: View {
         let itemCount = inboxItems.filter { id.sources.contains($0.source) && $0.isVisibleInInbox }.count
 
         return HStack(alignment: .top, spacing: 13) {
-            ZStack {
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .fill(id.tint.opacity(0.16))
-                Image(systemName: id.symbolName)
-                    .font(.system(size: 17, weight: .semibold))
-                    .foregroundStyle(id.tint)
-            }
-            .frame(width: 42, height: 42)
-            .accessibilityHidden(true)
+            BrandMark(brand: id.brand, size: 44)
 
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 6) {
@@ -80,12 +78,10 @@ struct ConnectorsView: View {
                         .foregroundStyle(Palette.textPrimary)
                     if isConnected {
                         Chip(text: "Connected", symbolName: "checkmark", tint: Palette.mint, filled: true)
-                    } else {
-                        Chip(text: "Sample", tint: Palette.textTertiary)
                     }
                 }
 
-                Text(account?.accountLabel ?? id.summarises)
+                Text(statusLine(account: account, isConnected: isConnected, id: id))
                     .font(Typeface.caption)
                     .foregroundStyle(Palette.textSecondary)
                     .lineLimit(2)
@@ -107,7 +103,16 @@ struct ConnectorsView: View {
         .cardStyle(padding: 15)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(id.title), \(isConnected ? "connected" : "sample data"). \(id.summarises)")
+        .accessibilityLabel("\(id.title), \(isConnected ? "connected" : "not connected"). \(id.summarises)")
+    }
+
+    private func statusLine(account: ConnectorAccount?, isConnected: Bool, id: ConnectorID) -> String {
+        guard isConnected else { return id.summarises }
+        let label = account?.accountLabel ?? "Connected"
+        if let synced = account?.lastSyncAt {
+            return "\(label) · synced \(DateText.relativeShort(for: synced))"
+        }
+        return label
     }
 }
 
@@ -123,6 +128,7 @@ struct ConnectorDetailView: View {
     @Query private var accounts: [ConnectorAccount]
 
     @State private var inputText = ""
+    @State private var tokenText = ""
     @State private var showDisconnect = false
     @State private var didLoadInput = false
 
@@ -143,6 +149,7 @@ struct ConnectorDetailView: View {
             VStack(alignment: .leading, spacing: 18) {
                 header
                 statusCard
+                if connectorID == .github { githubSignInCard }
                 if needsInput { inputCard }
                 if connectorID == .github && connectors.githubUserCode != nil { deviceCodeCard }
                 if let error = connectors.error(for: connectorID) { errorCard(error) }
@@ -165,7 +172,7 @@ struct ConnectorDetailView: View {
             }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("The app stops reading this source and shows sample data again.")
+            Text("The app stops reading this service and removes the items it brought in.")
         }
         .onAppear(perform: loadInputIfNeeded)
     }
@@ -173,29 +180,19 @@ struct ConnectorDetailView: View {
     // MARK: - Header
 
     private var header: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: 13) {
-                ZStack {
-                    RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        .fill(connectorID.tint.opacity(0.18))
-                    Image(systemName: connectorID.symbolName)
-                        .font(.system(size: 22, weight: .semibold))
-                        .foregroundStyle(connectorID.tint)
-                }
-                .frame(width: 52, height: 52)
-                .accessibilityHidden(true)
+        HStack(spacing: 13) {
+            BrandMark(brand: connectorID.brand, size: 54)
 
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(connectorID.title)
-                        .font(Typeface.titleSmall)
-                        .foregroundStyle(Palette.textPrimary)
-                    Text(info.tagline)
-                        .font(Typeface.caption)
-                        .foregroundStyle(Palette.textSecondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                Spacer(minLength: 0)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(connectorID.title)
+                    .font(Typeface.titleSmall)
+                    .foregroundStyle(Palette.textPrimary)
+                Text(info.tagline)
+                    .font(Typeface.caption)
+                    .foregroundStyle(Palette.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
+            Spacer(minLength: 0)
         }
     }
 
@@ -206,7 +203,7 @@ struct ConnectorDetailView: View {
             HStack(spacing: 9) {
                 StatusDot(isOn: isConnected)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(isConnected ? "Connected" : "Showing sample data")
+                    Text(isConnected ? "Connected" : "Not connected")
                         .font(Typeface.subheadline)
                         .foregroundStyle(Palette.textPrimary)
                     Text(statusDetail)
@@ -250,7 +247,7 @@ struct ConnectorDetailView: View {
                     }
                     .buttonStyle(QuietButtonStyle())
                     .disabled(isBusy)
-                } else {
+                } else if connectorID != .github {
                     Button {
                         Task { await connectors.connect(connectorID, in: context) }
                     } label: {
@@ -258,7 +255,7 @@ struct ConnectorDetailView: View {
                     }
                     .buttonStyle(PrimaryButtonStyle(fullWidth: false))
                     .disabled(isBusy)
-                    .accessibilityHint("Starts the sign in for this connector")
+                    .accessibilityHint("Starts the real sign in for this service")
                 }
             }
         }
@@ -268,12 +265,12 @@ struct ConnectorDetailView: View {
     private var statusDetail: String {
         if isConnected {
             let label = account?.accountLabel ?? "Signed in"
-            if let lastSync = account?.lastSyncAt ?? nil {
+            if let lastSync = account?.lastSyncAt {
                 return "\(label) · synced \(DateText.relativeShort(for: lastSync))"
             }
             return label
         }
-        return "Not connected. \(connectorID.info.reads.count) kinds of data will appear once you connect."
+        return "Connect to read \(connectorID.info.reads.count) kinds of your own data."
     }
 
     private var connectTitle: String {
@@ -285,6 +282,60 @@ struct ConnectorDetailView: View {
         case .rss: return "Connect feeds"
         case .schoolFeed: return "Connect feed"
         }
+    }
+
+    // MARK: - GitHub sign in
+
+    private var githubSignInCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            SectionHeader("Sign in", subtitle: "A token takes about a minute to make")
+
+            HStack(spacing: 8) {
+                Image(systemName: "key.fill")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(Palette.textTertiary)
+                SecureField("ghp_… or github_pat_…", text: $tokenText)
+                    .font(Typeface.callout)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                    .textContentType(.password)
+                    .accessibilityLabel("GitHub personal access token")
+            }
+            .padding(10)
+            .background(
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .fill(Palette.surfaceSunken)
+            )
+
+            HStack(spacing: 10) {
+                Button {
+                    Haptics.play(.tap)
+                    Task { await connectors.connectGitHub(withToken: tokenText, in: context) }
+                } label: {
+                    Label(isBusy ? "Checking…" : "Connect with token", systemImage: "checkmark.seal")
+                }
+                .buttonStyle(PrimaryButtonStyle(fullWidth: false))
+                .disabled(isBusy || tokenText.trimmingCharacters(in: .whitespaces).isEmpty)
+
+                if let url = URL(string: "https://github.com/settings/tokens/new?scopes=repo,notifications&description=Organiser%20on%20iPhone") {
+                    Link(destination: url) {
+                        Text("Make a token")
+                            .font(Typeface.subheadline)
+                            .foregroundStyle(Palette.textSecondary)
+                            .padding(.vertical, 9)
+                            .padding(.horizontal, 14)
+                            .background(Capsule().fill(Palette.surfaceSunken))
+                            .overlay(Capsule().strokeBorder(Palette.stroke, lineWidth: 1))
+                    }
+                }
+            }
+
+            Text("Create a fine-grained or classic token with repo and notifications access. The token is kept in the iPhone Keychain.")
+                .font(Typeface.caption)
+                .foregroundStyle(Palette.textTertiary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .cardStyle()
     }
 
     // MARK: - Input

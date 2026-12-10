@@ -307,11 +307,6 @@ struct InboxRow: View {
                     Text(item.source.title)
                     Text("·")
                     Text(item.timeLabel)
-                    if item.isSample {
-                        Text("·")
-                        Text("sample")
-                            .foregroundStyle(Palette.textTertiary)
-                    }
                 }
                 .font(Typeface.caption)
                 .foregroundStyle(Palette.textTertiary)

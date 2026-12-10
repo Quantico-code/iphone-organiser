@@ -44,6 +44,7 @@ struct RootView: View {
             content
                 .frame(maxWidth: isWide ? 860 : .infinity)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .clipped()
                 .safeAreaInset(edge: .bottom) {
                     Color.clear.frame(height: Metrics.tabBarHeight)
                 }
@@ -78,6 +79,7 @@ struct RootView: View {
         }
         .animation(.spring(response: 0.3, dampingFraction: 0.85), value: router.toast)
         .animation(.spring(response: 0.3, dampingFraction: 0.85), value: showsAddButton)
+        .dynamicTypeSize(.small ... .accessibility1)
         .onOpenURL { url in
             handleIncoming(url: url)
         }
@@ -125,7 +127,6 @@ struct RootView: View {
                     .transition(.opacity)
             }
         }
-        .id(router.tab)
     }
 
     // MARK: - Start-up
@@ -136,6 +137,7 @@ struct RootView: View {
         SeedData.seedIfNeeded(context: context)
         connectors.attach(context)
         Task {
+            await connectors.syncIfStale(in: context)
             await connectors.refreshAgenda()
             await bridge.refreshStatus()
             await assistant.checkConnection()

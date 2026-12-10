@@ -19,17 +19,25 @@ final class GitHubConnector: ConnectorProviding {
     /// The manager uses this to show the code on screen while waiting.
     var deviceCodeHandler: (@MainActor (_ userCode: String, _ verificationURL: URL) -> Void)?
 
-    var isConfigured: Bool { AppConfig.GitHub.isConfigured }
+    /// A saved personal access token works with no app registration.
+    var hasToken: Bool { KeychainStore.read(tokenKey) != nil }
+
+    var isConfigured: Bool { AppConfig.GitHub.isConfigured || hasToken }
 
     var configurationHint: String? {
-        AppConfig.GitHub.isConfigured ? nil : "Add your GitHub client ID in Config/AppConfig.swift."
+        if hasToken { return nil }
+        if AppConfig.GitHub.isConfigured { return nil }
+        return "Sign in with a personal access token, or add an OAuth client ID in Config/AppConfig.swift."
     }
 
     // MARK: - Connection
 
     func connect() async throws -> String? {
+        if let token = KeychainStore.read(tokenKey) {
+            return try await fetchLogin(token: token)
+        }
         guard AppConfig.GitHub.isConfigured else {
-            throw ConnectorError.notConfigured("Add your GitHub client ID in Config/AppConfig.swift.")
+            throw ConnectorError.notConfigured("Paste a GitHub personal access token below, then tap Connect.")
         }
 
         let device = try await requestDeviceCode()
@@ -56,6 +64,19 @@ final class GitHubConnector: ConnectorProviding {
             }
         }
         throw ConnectorError.failed("The GitHub code expired. Try again.")
+    }
+
+    /// Sign in with a personal access token from github.com/settings/tokens.
+    /// The token is checked with one API call, then kept in the Keychain.
+    func signIn(token raw: String) async throws -> String {
+        let token = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !token.isEmpty else {
+            throw ConnectorError.notConfigured("Paste a GitHub personal access token first.")
+        }
+        let login = try await fetchLogin(token: token)
+        KeychainStore.save(token, for: tokenKey)
+        KeychainStore.save(login, for: loginKey)
+        return login
     }
 
     func disconnect() async {

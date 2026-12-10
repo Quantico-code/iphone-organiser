@@ -25,7 +25,6 @@ final class ConnectorManager: ObservableObject {
     @Published private(set) var busy: Set<ConnectorID> = []
     @Published private(set) var errors: [ConnectorID: String] = [:]
     @Published private(set) var agenda: [AgendaEvent] = []
-    @Published private(set) var agendaIsSample = true
     @Published private(set) var lastSyncAt: Date?
 
     // GitHub device flow
@@ -33,6 +32,7 @@ final class ConnectorManager: ObservableObject {
     @Published var githubVerificationURL: URL?
 
     private var context: ModelContext?
+    private var lastFullSync: Date?
 
     init() {
         github.deviceCodeHandler = { [weak self] code, url in
@@ -81,7 +81,7 @@ final class ConnectorManager: ObservableObject {
 
     private func ensureAccount(for id: ConnectorID, in context: ModelContext) -> ConnectorAccount {
         if let existing = account(for: id, in: context) { return existing }
-        let created = ConnectorAccount(connectorID: id.rawValue, isConnected: false, usesSampleData: true)
+        let created = ConnectorAccount(connectorID: id.rawValue, isConnected: false, usesSampleData: false)
         context.insert(created)
         return created
     }
@@ -100,8 +100,6 @@ final class ConnectorManager: ObservableObject {
             account.connect(label: label)
             try? context.save()
 
-            // Real data replaces the sample rows for this source.
-            removeSamples(for: id, in: context)
             await sync(id, in: context)
             githubUserCode = nil
             githubVerificationURL = nil
@@ -114,6 +112,27 @@ final class ConnectorManager: ObservableObject {
         busy.remove(id)
     }
 
+    /// GitHub also accepts a personal access token, so the app works with no
+    /// app registration at all.
+    func connectGitHub(withToken token: String, in context: ModelContext) async {
+        guard !busy.contains(.github) else { return }
+        busy.insert(.github)
+        errors[.github] = nil
+        Haptics.play(.tap)
+        do {
+            let label = try await github.signIn(token: token)
+            let account = ensureAccount(for: .github, in: context)
+            account.connect(label: label)
+            try? context.save()
+            await sync(.github, in: context)
+            Haptics.play(.success)
+        } catch {
+            errors[.github] = error.localizedDescription
+            Haptics.play(.warning)
+        }
+        busy.remove(.github)
+    }
+
     func disconnect(_ id: ConnectorID, in context: ModelContext) async {
         busy.insert(id)
         errors[id] = nil
@@ -122,7 +141,6 @@ final class ConnectorManager: ObservableObject {
         if let account = account(for: id, in: context) {
             account.disconnect()
         }
-        removeSamples(for: id, in: context)
         if id == .microsoft { agenda = [] }
         try? context.save()
         busy.remove(id)
@@ -184,15 +202,14 @@ final class ConnectorManager: ObservableObject {
         for id in ConnectorID.allCases where isConnected(id, in: context) {
             await sync(id, in: context)
         }
+        lastFullSync = Date()
     }
 
-    private func removeSamples(for id: ConnectorID, in context: ModelContext) {
-        let sources = id.sources
-        let all = (try? context.fetch(FetchDescriptor<InboxItem>())) ?? []
-        for item in all where item.isSample && sources.contains(item.source) {
-            context.delete(item)
-        }
-        try? context.save()
+    /// Runs at most every five minutes, so opening the app shows fresh mail
+    /// without hammering the services.
+    func syncIfStale(in context: ModelContext) async {
+        if let last = lastFullSync, Date().timeIntervalSince(last) < 300 { return }
+        await syncAll(in: context)
     }
 
     // MARK: - Agenda
@@ -205,14 +222,7 @@ final class ConnectorManager: ObservableObject {
         var events: [AgendaEvent] = []
         events.append(contentsOf: eventKit.agenda(from: start, to: end))
         events.append(contentsOf: microsoft.cachedEvents)
-
-        if events.isEmpty {
-            agenda = SeedData.sampleEvents()
-            agendaIsSample = true
-        } else {
-            agenda = events.sorted { $0.start < $1.start }
-            agendaIsSample = false
-        }
+        agenda = events.sorted { $0.start < $1.start }
     }
 
     // MARK: - GitHub helpers

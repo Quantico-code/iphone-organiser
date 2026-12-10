@@ -34,7 +34,6 @@
 		A1B2C3D4E5F600000000003C /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000003B /* KeychainStore.swift */; };
 		A1B2C3D4E5F600000000003F /* ConnectorProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000003E /* ConnectorProvider.swift */; };
 		A1B2C3D4E5F6000000000041 /* ConnectorManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000040 /* ConnectorManager.swift */; };
-		A1B2C3D4E5F6000000000043 /* SampleFeed.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000042 /* SampleFeed.swift */; };
 		A1B2C3D4E5F6000000000045 /* MicrosoftAuth.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000044 /* MicrosoftAuth.swift */; };
 		A1B2C3D4E5F6000000000047 /* MicrosoftGraphConnector.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000046 /* MicrosoftGraphConnector.swift */; };
 		A1B2C3D4E5F6000000000049 /* GitHubConnector.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000048 /* GitHubConnector.swift */; };
@@ -90,7 +89,6 @@
 		A1B2C3D4E5F6000000000056 /* FocusCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusCard.swift; sourceTree = "<group>"; };
 		A1B2C3D4E5F600000000003E /* ConnectorProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectorProvider.swift; sourceTree = "<group>"; };
 		A1B2C3D4E5F6000000000040 /* ConnectorManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectorManager.swift; sourceTree = "<group>"; };
-		A1B2C3D4E5F6000000000042 /* SampleFeed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleFeed.swift; sourceTree = "<group>"; };
 		A1B2C3D4E5F6000000000044 /* MicrosoftAuth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MicrosoftAuth.swift; sourceTree = "<group>"; };
 		A1B2C3D4E5F6000000000046 /* MicrosoftGraphConnector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MicrosoftGraphConnector.swift; sourceTree = "<group>"; };
 		A1B2C3D4E5F6000000000048 /* GitHubConnector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitHubConnector.swift; sourceTree = "<group>"; };
@@ -262,7 +260,6 @@
 			children = (
 				A1B2C3D4E5F600000000003E /* ConnectorProvider.swift */,
 				A1B2C3D4E5F6000000000040 /* ConnectorManager.swift */,
-				A1B2C3D4E5F6000000000042 /* SampleFeed.swift */,
 				A1B2C3D4E5F6000000000044 /* MicrosoftAuth.swift */,
 				A1B2C3D4E5F6000000000046 /* MicrosoftGraphConnector.swift */,
 				A1B2C3D4E5F6000000000048 /* GitHubConnector.swift */,
@@ -496,7 +493,6 @@
 				A1B2C3D4E5F600000000003C /* KeychainStore.swift in Sources */,
 				A1B2C3D4E5F600000000003F /* ConnectorProvider.swift in Sources */,
 				A1B2C3D4E5F6000000000041 /* ConnectorManager.swift in Sources */,
-				A1B2C3D4E5F6000000000043 /* SampleFeed.swift in Sources */,
 				A1B2C3D4E5F6000000000045 /* MicrosoftAuth.swift in Sources */,
 				A1B2C3D4E5F6000000000047 /* MicrosoftGraphConnector.swift in Sources */,
 				A1B2C3D4E5F6000000000049 /* GitHubConnector.swift in Sources */,

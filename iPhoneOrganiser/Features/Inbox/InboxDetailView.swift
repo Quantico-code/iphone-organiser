@@ -70,13 +70,6 @@ struct InboxDetailView: View {
                             )
                     }
 
-                    if item.isSample {
-                        Text("This is sample data. Connect \(item.source.connector?.title ?? "the connector") to see your own.")
-                            .font(Typeface.caption)
-                            .foregroundStyle(Palette.textTertiary)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-
                     if let url = item.url {
                         Link(destination: url) {
                             HStack(spacing: 6) {

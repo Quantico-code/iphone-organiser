@@ -216,12 +216,18 @@ struct TodayView: View {
     private var eventsSection: some View {
         VStack(alignment: .leading, spacing: 10) {
             SectionHeader("Today",
-                          subtitle: connectors.agendaIsSample ? "Sample timetable · connect Calendar for yours" : "From your calendar")
+                          subtitle: events.isEmpty ? "No calendar connected" : "From your calendar")
 
             if events.isEmpty {
-                emptyCard(symbol: "sun.max",
-                          title: "A clear day",
-                          message: "No events on the calendar today.")
+                Button {
+                    Haptics.play(.soft)
+                    router.select(.settings)
+                } label: {
+                    emptyCard(symbol: "calendar.badge.plus",
+                              title: "No events today",
+                              message: "Allow Calendar in Settings → Connections to see your day here.")
+                }
+                .buttonStyle(PressableStyle(scale: 0.99))
             } else {
                 VStack(alignment: .leading, spacing: 0) {
                     ForEach(events) { event in

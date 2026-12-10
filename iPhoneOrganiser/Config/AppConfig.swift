@@ -95,6 +95,7 @@ enum AppConfig {
         static let modelHostKey = "assistant.model.baseURL"
         static let modelNameKey = "assistant.model.name"
         static let appearanceKey = "ui.appearance"
+        static let styleKey = "ui.style"
         static let lastClipboardKey = "intake.lastClipboard"
         static let didSeedKey = "data.didSeed.v1"
         static let keychainService = "com.lucasowen.iphoneorganiser.tokens"

@@ -132,15 +132,128 @@ struct SourceBadge: View {
     var size: CGFloat = 40
 
     var body: some View {
+        BrandMark(brand: source.brand, size: size)
+    }
+}
+
+// MARK: - Brand marks
+
+/// Shows the logo of the app or service behind a row, so a long list is easy
+/// to scan. GitHub, Notion and RSS use their real logos; the rest are drawn
+/// from simple shapes in the same colours as the real product.
+struct BrandMark: View {
+    let brand: BrandLogo
+    var size: CGFloat = 40
+
+    var body: some View {
         ZStack {
-            RoundedRectangle(cornerRadius: size * 0.32, style: .continuous)
-                .fill(source.tint.opacity(0.16))
-            Image(systemName: source.symbolName)
-                .font(.system(size: size * 0.42, weight: .semibold))
-                .foregroundStyle(source.tint)
+            RoundedRectangle(cornerRadius: size * 0.28, style: .continuous)
+                .fill(tile)
+            RoundedRectangle(cornerRadius: size * 0.28, style: .continuous)
+                .strokeBorder(Palette.stroke.opacity(0.9), lineWidth: 0.75)
+            mark
         }
         .frame(width: size, height: size)
         .accessibilityHidden(true)
+    }
+
+    private var tile: Color {
+        switch brand {
+        case .github, .notion, .rss, .reminders:
+            return Palette.surfaceRaised
+        case .microsoft:
+            return Palette.surfaceRaised
+        case .teams:
+            return Color(hex: 0x5059C9)
+        case .outlook:
+            return Color(hex: 0x0F6CBD)
+        case .calendar:
+            return Color(hex: 0xFF6A4D)
+        case .school:
+            return Palette.rose.opacity(0.18)
+        case .freebuff:
+            return Palette.accent.opacity(0.18)
+        case .manual:
+            return Palette.surfaceSunken
+        }
+    }
+
+    @ViewBuilder
+    private var mark: some View {
+        switch brand {
+        case .github:
+            logo("LogoGitHub", tint: Palette.textPrimary)
+        case .notion:
+            logo("LogoNotion", tint: Palette.textPrimary)
+        case .rss:
+            logo("LogoRSS", tint: Color(hex: 0xF26522))
+        case .microsoft:
+            microsoftSquares
+        case .teams:
+            Text("T")
+                .font(.system(size: size * 0.5, weight: .bold, design: .rounded))
+                .foregroundStyle(.white)
+        case .outlook:
+            Image(systemName: "envelope.fill")
+                .font(.system(size: size * 0.4, weight: .semibold))
+                .foregroundStyle(.white)
+        case .calendar:
+            Image(systemName: "calendar")
+                .font(.system(size: size * 0.42, weight: .semibold))
+                .foregroundStyle(.white)
+        case .reminders:
+            remindersDots
+        case .school:
+            Image(systemName: "graduationcap.fill")
+                .font(.system(size: size * 0.4, weight: .semibold))
+                .foregroundStyle(Palette.rose)
+        case .freebuff:
+            Image(systemName: "bolt.horizontal.fill")
+                .font(.system(size: size * 0.4, weight: .bold))
+                .foregroundStyle(Palette.accent)
+        case .manual:
+            Image(systemName: "square.and.pencil")
+                .font(.system(size: size * 0.36, weight: .semibold))
+                .foregroundStyle(Palette.textSecondary)
+        }
+    }
+
+    private func logo(_ name: String, tint: Color) -> some View {
+        Image(name)
+            .renderingMode(.template)
+            .resizable()
+            .scaledToFit()
+            .padding(size * 0.24)
+            .foregroundStyle(tint)
+    }
+
+    private var microsoftSquares: some View {
+        let unit = size * 0.3
+        let gap = size * 0.06
+        return VStack(spacing: gap) {
+            HStack(spacing: gap) {
+                Rectangle().fill(Color(hex: 0xF25022)).frame(width: unit, height: unit)
+                Rectangle().fill(Color(hex: 0x7FBA00)).frame(width: unit, height: unit)
+            }
+            HStack(spacing: gap) {
+                Rectangle().fill(Color(hex: 0x00A4EF)).frame(width: unit, height: unit)
+                Rectangle().fill(Color(hex: 0xFFB900)).frame(width: unit, height: unit)
+            }
+        }
+    }
+
+    private var remindersDots: some View {
+        let dot = max(2, size * 0.09)
+        let colours: [Color] = [Color(hex: 0x2F7CF6), Color(hex: 0x34C759), Color(hex: 0xFF9500)]
+        return VStack(alignment: .leading, spacing: size * 0.11) {
+            ForEach(0..<3, id: \.self) { index in
+                HStack(spacing: size * 0.08) {
+                    Circle().fill(colours[index]).frame(width: dot, height: dot)
+                    Capsule().fill(Palette.textSecondary.opacity(0.35))
+                        .frame(width: size * 0.26, height: max(1.5, size * 0.055))
+                }
+            }
+        }
     }
 }
 

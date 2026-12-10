@@ -56,6 +56,23 @@ enum Priority: Int, CaseIterable, Identifiable, Comparable {
     }
 }
 
+// MARK: - Brand logos
+
+/// The logo shown next to a source, so a list of services is quick to scan.
+enum BrandLogo {
+    case microsoft
+    case teams
+    case outlook
+    case calendar
+    case github
+    case reminders
+    case notion
+    case rss
+    case school
+    case freebuff
+    case manual
+}
+
 // MARK: - Connectors
 
 enum ConnectorID: String, CaseIterable, Identifiable, Codable {
@@ -120,6 +137,17 @@ enum ConnectorID: String, CaseIterable, Identifiable, Codable {
         case .notion: return Palette.textPrimary
         case .rss: return Palette.mint
         case .schoolFeed: return Palette.rose
+        }
+    }
+
+    var brand: BrandLogo {
+        switch self {
+        case .microsoft: return .microsoft
+        case .github: return .github
+        case .reminders: return .reminders
+        case .notion: return .notion
+        case .rss: return .rss
+        case .schoolFeed: return .school
         }
     }
 
@@ -205,6 +233,21 @@ enum InboxSource: String, Codable, CaseIterable, Identifiable {
         case .schoolFeed: return Color(hex: 0xFF7B8A)
         case .freebuff: return Color(hex: 0x7A93FF)
         case .manual: return Palette.textSecondary
+        }
+    }
+
+    var brand: BrandLogo {
+        switch self {
+        case .outlookMail: return .outlook
+        case .teams: return .teams
+        case .calendar: return .calendar
+        case .github: return .github
+        case .reminders: return .reminders
+        case .notion: return .notion
+        case .rss: return .rss
+        case .schoolFeed: return .school
+        case .freebuff: return .freebuff
+        case .manual: return .manual
         }
     }
 

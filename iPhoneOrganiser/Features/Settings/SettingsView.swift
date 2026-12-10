@@ -40,6 +40,7 @@ struct SettingsView: View {
                     }
 
                     appearanceCard
+                    styleCard
                     connectorsCard
 
                     if isWide {
@@ -109,12 +110,91 @@ struct SettingsView: View {
                 }
             }
 
-            Text("Text follows your iPhone's text size setting, and grows up to the largest accessibility sizes.")
+            Text("Text follows your iPhone's text size setting.")
                 .font(Typeface.caption)
                 .foregroundStyle(Palette.textTertiary)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .cardStyle()
+    }
+
+    // MARK: - Style
+
+    private var styleCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionHeader("Style", subtitle: theme.style.summary)
+
+            LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)],
+                      spacing: 10) {
+                ForEach(ThemeStyle.allCases) { style in
+                    Button {
+                        Haptics.play(.selection)
+                        withAnimation(.easeInOut(duration: 0.25)) {
+                            theme.style = style
+                        }
+                    } label: {
+                        HStack(spacing: 10) {
+                            styleSwatch(style)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(style.title)
+                                    .font(Typeface.subheadline)
+                                    .foregroundStyle(Palette.textPrimary)
+                                Text(style.summary)
+                                    .font(Typeface.caption)
+                                    .foregroundStyle(Palette.textSecondary)
+                                    .lineLimit(1)
+                            }
+                            Spacer(minLength: 0)
+                            if theme.style == style {
+                                Image(systemName: "checkmark.circle.fill")
+                                    .font(.system(size: 15, weight: .semibold))
+                                    .foregroundStyle(Palette.accent)
+                            }
+                        }
+                        .padding(10)
+                        .background(
+                            RoundedRectangle(cornerRadius: Metrics.smallRadius, style: .continuous)
+                                .fill(theme.style == style ? Palette.accent.opacity(0.12) : Palette.surfaceSunken)
+                        )
+                        .overlay(
+                            RoundedRectangle(cornerRadius: Metrics.smallRadius, style: .continuous)
+                                .strokeBorder(theme.style == style ? Palette.accent.opacity(0.45) : Palette.stroke, lineWidth: 1)
+                        )
+                    }
+                    .buttonStyle(PressableStyle(scale: 0.97))
+                    .accessibilityLabel("\(style.title), \(style.summary)")
+                    .accessibilityAddTraits(theme.style == style ? [.isButton, .isSelected] : .isButton)
+                }
+            }
+
+            Text("The style changes the colours and the accent. Light and dark mode still follow the setting above.")
+                .font(Typeface.caption)
+                .foregroundStyle(Palette.textTertiary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .cardStyle()
+    }
+
+    private func styleSwatch(_ style: ThemeStyle) -> some View {
+        let colours = style.swatch
+        return ZStack {
+            RoundedRectangle(cornerRadius: 9, style: .continuous)
+                .fill(LinearGradient(colors: [colours[0], colours[1]], startPoint: .top, endPoint: .bottom))
+            Circle()
+                .fill(colours[2])
+                .frame(width: 12, height: 12)
+                .offset(x: 6, y: 6)
+            Circle()
+                .fill(colours[3])
+                .frame(width: 9, height: 9)
+                .offset(x: -6, y: -6)
+        }
+        .frame(width: 38, height: 38)
+        .overlay(
+            RoundedRectangle(cornerRadius: 9, style: .continuous)
+                .strokeBorder(Palette.stroke, lineWidth: 1)
+        )
+        .accessibilityHidden(true)
     }
 
     // MARK: - Connectors
@@ -139,8 +219,8 @@ struct SettingsView: View {
                         .font(Typeface.headline)
                         .foregroundStyle(Palette.textPrimary)
                     Text(connectedCount == 0
-                         ? "\(ConnectorID.allCases.count) available, all showing sample data"
-                         : "\(connectedCount) connected · \(ConnectorID.allCases.count - connectedCount) on sample data")
+                         ? "\(ConnectorID.allCases.count) services ready to connect"
+                         : "\(connectedCount) connected · \(ConnectorID.allCases.count - connectedCount) not connected")
                         .font(Typeface.caption)
                         .foregroundStyle(Palette.textSecondary)
                 }
@@ -323,7 +403,7 @@ struct SettingsView: View {
 
     private var aboutCard: some View {
         VStack(alignment: .leading, spacing: 10) {
-            SectionHeader("About", subtitle: "Version 1.0 (1)")
+            SectionHeader("About", subtitle: "Version 1.1 (2)")
 
             Text("iPhone Organiser keeps tasks and inbox items in SwiftData on this iPhone. Tokens are in the Keychain. Nothing is sent anywhere except the connectors you connect, your Freebuff bridge and your own model host.")
                 .font(Typeface.caption)
