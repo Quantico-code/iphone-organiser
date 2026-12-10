@@ -237,9 +237,6 @@ enum Palette {
     static let rose = Color(uiColor: UIColor { traits in
         traits.userInterfaceStyle == .dark ? UIColor(hex: 0xFF7B8A) : UIColor(hex: 0xD03A4E)
     })
-    static let calendarTint = Color(uiColor: UIColor { traits in
-        traits.userInterfaceStyle == .dark ? UIColor(hex: 0xFF9A73) : UIColor(hex: 0xC2410C)
-    })
 
     /// Strong background for the primary button.
     static var accentSolid: Color { accent }
