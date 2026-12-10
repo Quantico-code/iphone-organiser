@@ -97,9 +97,9 @@ extension ConnectorID {
                 ],
                 setupSteps: [
                     "Create an app registration in Entra ID (portal.azure.com).",
-                    "Add the mobile redirect URI msauth.com.lucasowen.iphoneorganiser://auth.",
+                    "Add the iOS/macOS redirect URI shown on this screen.",
                     "Add delegated permissions Mail.Read, Calendars.Read, Chat.Read, User.Read.",
-                    "Paste the Application (client) ID into Config/AppConfig.swift."
+                    "Paste the Application (client) ID on this screen, then sign in."
                 ],
                 docsURL: URL(string: "https://learn.microsoft.com/entra/identity-platform/tutorial-v2-ios"),
                 tokenKey: "microsoft.tokens")
@@ -117,9 +117,9 @@ extension ConnectorID {
                     "Your followers or profile data."
                 ],
                 setupSteps: [
-                    "Create a GitHub OAuth app (Settings → Developer settings).",
-                    "Tick 'Enable Device Flow'. No client secret is needed.",
-                    "Paste the Client ID into Config/AppConfig.swift."
+                    "Tap 'Make a token' to open the right GitHub page.",
+                    "Give it repo and notifications access, then copy it.",
+                    "Paste it here and tap Connect with token."
                 ],
                 docsURL: URL(string: "https://docs.github.com/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps"),
                 tokenKey: "github.token")
@@ -171,7 +171,7 @@ extension ConnectorID {
                 ],
                 setupSteps: [
                     "Add one feed URL per line, for example https://swiftbysundell.com/rss.xml.",
-                    "Tap Connect. The app fetches and parses the feeds itself."
+                    "Tap Connect. The app fetches and parses the feeds itself, on the phone."
                 ],
                 docsURL: nil,
                 tokenKey: nil)

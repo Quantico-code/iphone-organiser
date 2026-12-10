@@ -279,13 +279,27 @@ struct SettingsView: View {
 
             HStack(spacing: 10) {
                 Button {
+                    Task {
+                        let found = await bridge.findMac()
+                        if found { bridgeDraft = bridge.baseURLString }
+                        router.showToast(found ? "Found your Mac" : "No Mac found on this Wi-Fi",
+                                         symbolName: found ? "checkmark.circle.fill" : "questionmark.circle")
+                    }
+                } label: {
+                    Label("Find my Mac", systemImage: "wifi")
+                }
+                .buttonStyle(QuietButtonStyle())
+
+                Button {
                     bridge.baseURLString = bridgeDraft.trimmingCharacters(in: .whitespacesAndNewlines)
                     Task { await bridge.refreshStatus() }
                 } label: {
                     Label("Save and check", systemImage: "checkmark")
                 }
                 .buttonStyle(QuietButtonStyle())
+            }
 
+            HStack(spacing: 10) {
                 Button {
                     Task {
                         let added = await bridge.pull(context: context)

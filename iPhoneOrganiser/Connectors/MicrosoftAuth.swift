@@ -132,7 +132,7 @@ final class MicrosoftAuth {
         guard AppConfig.Microsoft.isConfigured else {
             throw ConnectorError.notConfigured("Add your Microsoft client ID in Config/AppConfig.swift.")
         }
-        let config = try MSALPublicClientApplicationConfig(clientId: AppConfig.Microsoft.clientID,
+        let config = try MSALPublicClientApplicationConfig(clientId: AppConfig.Microsoft.effectiveClientID,
                                                           redirectUri: AppConfig.Microsoft.redirectURI,
                                                           authority: nil)
         return try MSALPublicClientApplication(configuration: config)
@@ -201,7 +201,7 @@ final class MicrosoftAuth {
 
         var components = URLComponents(string: AppConfig.Microsoft.authorizeBase)
         components?.queryItems = [
-            URLQueryItem(name: "client_id", value: AppConfig.Microsoft.clientID),
+            URLQueryItem(name: "client_id", value: AppConfig.Microsoft.effectiveClientID),
             URLQueryItem(name: "response_type", value: "code"),
             URLQueryItem(name: "redirect_uri", value: AppConfig.Microsoft.redirectURI),
             URLQueryItem(name: "response_mode", value: "query"),
@@ -260,7 +260,7 @@ final class MicrosoftAuth {
         }
         var components = URLComponents()
         let body = [
-            "client_id": AppConfig.Microsoft.clientID,
+            "client_id": AppConfig.Microsoft.effectiveClientID,
             "grant_type": "authorization_code",
             "code": code,
             "redirect_uri": AppConfig.Microsoft.redirectURI,
@@ -275,7 +275,7 @@ final class MicrosoftAuth {
             throw ConnectorError.failed("Sign in with Microsoft again.")
         }
         let body = [
-            "client_id": AppConfig.Microsoft.clientID,
+            "client_id": AppConfig.Microsoft.effectiveClientID,
             "grant_type": "refresh_token",
             "refresh_token": refresh,
             "redirect_uri": AppConfig.Microsoft.redirectURI,

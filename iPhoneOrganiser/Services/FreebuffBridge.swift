@@ -121,6 +121,31 @@ final class FreebuffBridge: ObservableObject {
         baseURLString = AppConfig.Bridge.defaultBaseURL
     }
 
+    /// Tries the usual names for this Mac and keeps the first one that answers.
+    /// Returns true when a bridge was found.
+    @discardableResult
+    func findMac() async -> Bool {
+        status = .checking
+        for candidate in AppConfig.Bridge.candidates {
+            guard let base = URL(string: candidate) else { continue }
+            let url = base.appendingPathComponent(relativePath: AppConfig.Bridge.healthPath)
+            if let health = try? await HTTPClient.getJSON(BridgeHealth.self,
+                                                          url: url,
+                                                          headers: ["Accept": "application/json"],
+                                                          timeout: 2) {
+                baseURLString = candidate
+                status = .reachable(queued: health.queued ?? health.items ?? 0)
+                lastChecked = Date()
+                Haptics.play(.success)
+                return true
+            }
+        }
+        status = .unreachable("No bridge found. Is the Mac awake and the bridge running?")
+        lastChecked = Date()
+        Haptics.play(.warning)
+        return false
+    }
+
     func refreshStatus() async {
         guard let base = baseURL else {
             status = .unreachable("Add your Mac's address first.")

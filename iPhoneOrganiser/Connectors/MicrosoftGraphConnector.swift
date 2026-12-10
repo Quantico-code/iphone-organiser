@@ -20,7 +20,9 @@ final class MicrosoftGraphConnector: ConnectorProviding {
     var isConfigured: Bool { AppConfig.Microsoft.isConfigured }
 
     var configurationHint: String? {
-        AppConfig.Microsoft.isConfigured ? nil : "Add your Microsoft client ID in Config/AppConfig.swift."
+        AppConfig.Microsoft.isConfigured
+            ? nil
+            : "Paste your Entra app ID below. This one step cannot be skipped: Microsoft needs an app registration before any sign-in."
     }
 
     // MARK: - Connection

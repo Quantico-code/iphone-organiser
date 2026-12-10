@@ -129,6 +129,7 @@ struct ConnectorDetailView: View {
 
     @State private var inputText = ""
     @State private var tokenText = ""
+    @State private var microsoftClientID = ""
     @State private var showDisconnect = false
     @State private var didLoadInput = false
 
@@ -149,6 +150,7 @@ struct ConnectorDetailView: View {
             VStack(alignment: .leading, spacing: 18) {
                 header
                 statusCard
+                if connectorID == .microsoft { microsoftAppCard }
                 if connectorID == .github { githubSignInCard }
                 if needsInput { inputCard }
                 if connectorID == .github && connectors.githubUserCode != nil { deviceCodeCard }
@@ -281,6 +283,49 @@ struct ConnectorDetailView: View {
         case .notion: return "Connect with token"
         case .rss: return "Connect feeds"
         case .schoolFeed: return "Connect feed"
+        }
+    }
+
+    // MARK: - Microsoft app registration
+
+    private var microsoftAppCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            SectionHeader("App registration", subtitle: "Free to make, about five minutes")
+
+            TextField("Application (client) ID", text: $microsoftClientID)
+                .font(Typeface.callout)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .padding(10)
+                .background(
+                    RoundedRectangle(cornerRadius: 10, style: .continuous)
+                        .fill(Palette.surfaceSunken)
+                )
+                .accessibilityLabel("Microsoft application client ID")
+
+            HStack(spacing: 10) {
+                Button {
+                    UserDefaults.standard.set(microsoftClientID.trimmingCharacters(in: .whitespacesAndNewlines),
+                                              forKey: AppConfig.Microsoft.clientIDKey)
+                    Haptics.play(.success)
+                    Task { await connectors.refreshAgenda() }
+                } label: {
+                    Label("Save app ID", systemImage: "checkmark")
+                }
+                .buttonStyle(QuietButtonStyle())
+                .disabled(microsoftClientID.trimmingCharacters(in: .whitespaces).isEmpty)
+            }
+
+            Text("Add this redirect URI to the app registration: \(AppConfig.Microsoft.redirectURI)\n\nIn Entra ID, open App registrations → your app → Authentication → Add platform → iOS/macOS, then paste the URI. Add Mail.Read, Calendars.Read, Chat.Read and User.Read as delegated permissions.")
+                .font(Typeface.caption)
+                .foregroundStyle(Palette.textTertiary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .cardStyle()
+        .onAppear {
+            if microsoftClientID.isEmpty {
+                microsoftClientID = AppConfig.Microsoft.clientIDOverride ?? ""
+            }
         }
     }
 
